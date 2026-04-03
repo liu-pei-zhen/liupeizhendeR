@@ -1,0 +1,62 @@
+[
+  {
+    "id": "1774504390964",
+    "userId": "1774503658113",
+    "author": "测试用户",
+    "title": "我的第一个视频",
+    "description": "测试发布功能",
+    "cover": "https://picsum.photos/400/600?random=0.6200458360159435",
+    "likes": 1,
+    "comments": 0,
+    "views": 0,
+    "createdAt": "2026-03-26T05:53:10.964Z"
+  },
+  {
+    "id": "1774505543528",
+    "userId": "1774503658113",
+    "author": "测试用户",
+    "title": "今日穿搭分享",
+    "description": "温柔风格，很舒服",
+    "cover": "https://picsum.photos/400/600?random=0.4298885774298902",
+    "likes": 0,
+    "comments": 0,
+    "views": 0,
+    "createdAt": "2026-03-26T06:12:23.528Z"
+  },
+  {
+    "id": "1774505575719",
+    "userId": "1774503658113",
+    "author": "测试用户",
+    "title": "健身打卡第30天",
+    "description": "坚持就是胜利",
+    "cover": "https://picsum.photos/400/600?random=0.17668674815974672",
+    "likes": 0,
+    "comments": 0,
+    "views": 0,
+    "createdAt": "2026-03-26T06:12:55.719Z"
+  },
+  {
+    "id": "1774505597656",
+    "userId": "1774503658113",
+    "author": "测试用户",
+    "title": "瑜伽晨练",
+    "description": "唤醒身体等的能量",
+    "cover": "https://picsum.photos/400/600?random=0.6704987178447259",
+    "likes": 0,
+    "comments": 0,
+    "views": 0,
+    "createdAt": "2026-03-26T06:13:17.656Z"
+  },
+  {
+    "id": "1774505617519",
+    "userId": "1774503658113",
+    "author": "测试用户",
+    "title": "我就是我",
+    "description": "我就是我，是不一样的烟火",
+    "cover": "https://picsum.photos/400/600?random=0.4771002515879341",
+    "likes": 0,
+    "comments": 0,
+    "views": 0,
+    "createdAt": "2026-03-26T06:13:37.519Z"
+  }
+]
