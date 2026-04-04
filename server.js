@@ -28,29 +28,46 @@ const cpPostsFile = path.join(dataDir, 'cp-posts.json');
 const cpMessagesFile = path.join(dataDir, 'cp-messages.json');
 const smUsersFile = path.join(dataDir, 'sm-users.json');
 
-// 初始化数据目录
-if (!fs.existsSync(dataDir)) {
-  fs.mkdirSync(dataDir);
-}
+// 初始化数据目录（Railway 环境可能无法写入，忽略错误）
+try {
+  if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir);
+} catch (e) {}
 
-// 初始化数据文件
 const initDataFiles = () => {
-  if (!fs.existsSync(usersFile)) fs.writeFileSync(usersFile, JSON.stringify([]));
-  if (!fs.existsSync(videosFile)) fs.writeFileSync(videosFile, JSON.stringify([]));
-  if (!fs.existsSync(livesFile)) fs.writeFileSync(livesFile, JSON.stringify([]));
-  if (!fs.existsSync(messagesFile)) fs.writeFileSync(messagesFile, JSON.stringify([]));
-  if (!fs.existsSync(cpUsersFile)) fs.writeFileSync(cpUsersFile, JSON.stringify([]));
-  if (!fs.existsSync(cpMatchesFile)) fs.writeFileSync(cpMatchesFile, JSON.stringify([]));
-  if (!fs.existsSync(cpTestsFile)) fs.writeFileSync(cpTestsFile, JSON.stringify([]));
-  if (!fs.existsSync(cpPostsFile)) fs.writeFileSync(cpPostsFile, JSON.stringify([]));
-  if (!fs.existsSync(cpMessagesFile)) fs.writeFileSync(cpMessagesFile, JSON.stringify([]));
-  if (!fs.existsSync(smUsersFile)) fs.writeFileSync(smUsersFile, JSON.stringify([]));
+  try {
+    if (!fs.existsSync(usersFile)) fs.writeFileSync(usersFile, JSON.stringify([]));
+    if (!fs.existsSync(videosFile)) fs.writeFileSync(videosFile, JSON.stringify([]));
+    if (!fs.existsSync(livesFile)) fs.writeFileSync(livesFile, JSON.stringify([]));
+    if (!fs.existsSync(messagesFile)) fs.writeFileSync(messagesFile, JSON.stringify([]));
+    if (!fs.existsSync(cpUsersFile)) fs.writeFileSync(cpUsersFile, JSON.stringify([]));
+    if (!fs.existsSync(cpMatchesFile)) fs.writeFileSync(cpMatchesFile, JSON.stringify([]));
+    if (!fs.existsSync(cpTestsFile)) fs.writeFileSync(cpTestsFile, JSON.stringify([]));
+    if (!fs.existsSync(cpPostsFile)) fs.writeFileSync(cpPostsFile, JSON.stringify([]));
+    if (!fs.existsSync(cpMessagesFile)) fs.writeFileSync(cpMessagesFile, JSON.stringify([]));
+    if (!fs.existsSync(smUsersFile)) fs.writeFileSync(smUsersFile, JSON.stringify([]));
+  } catch (e) {}
 };
 
 initDataFiles();
 
-const readData = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
-const writeData = (file, data) => fs.writeFileSync(file, JSON.stringify(data, null, 2));
+const readData = (file) => {
+  try {
+    if (!fs.existsSync(file)) {
+      fs.writeFileSync(file, JSON.stringify([]));
+      return [];
+    }
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (e) {
+    return [];
+  }
+};
+const writeData = (file, data) => {
+  try {
+    fs.writeFileSync(file, JSON.stringify(data, null, 2));
+  } catch (e) {
+    // Railway ephemeral filesystem - ignore write errors
+  }
+};
 
 // 默契测试题目
 const TEST_QUESTIONS = [
